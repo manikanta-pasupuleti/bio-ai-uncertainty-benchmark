@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import numpy as np
+import pytest
 
 from src.conformal.icp import SplitConformalClassifier
 
@@ -45,3 +46,25 @@ def test_conformal_coverage_is_between_zero_and_one() -> None:
     conformal = SplitConformalClassifier(alpha=0.1)
     coverage = conformal.coverage(y_true, prediction_sets)
     assert 0.0 <= coverage <= 1.0
+
+
+def test_small_calibration_set_uses_infinite_finite_sample_threshold() -> None:
+    conformal = SplitConformalClassifier(alpha=0.1).fit(
+        np.zeros((1, 1)),
+        np.array([0]),
+        np.array([[0.8, 0.2]]),
+    )
+
+    prediction_sets = conformal.predict(
+        np.zeros((1, 1)),
+        np.array([[0.9, 0.1]]),
+    )
+
+    assert conformal.threshold_ == float("inf")
+    assert np.array_equal(prediction_sets[0], np.array([0, 1]))
+
+
+def test_alpha_must_be_between_zero_and_one() -> None:
+    for alpha in (0.0, 1.0):
+        with pytest.raises(ValueError, match="alpha"):
+            SplitConformalClassifier(alpha=alpha)

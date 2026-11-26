@@ -1,12 +1,12 @@
 from __future__ import annotations
 
-from typing import Any
-
 import numpy as np
 
 
 class SplitConformalClassifier:
     def __init__(self, alpha: float = 0.1, method: str = "adaptive") -> None:
+        if not 0 < alpha < 1:
+            raise ValueError("alpha must be between 0 and 1.")
         self.alpha = alpha
         self.method = method
         self.threshold_ = None
@@ -15,11 +15,13 @@ class SplitConformalClassifier:
     def fit(self, X_cal: np.ndarray, y_cal: np.ndarray, y_prob_cal: np.ndarray) -> "SplitConformalClassifier":
         if X_cal.shape[0] != y_cal.shape[0] or X_cal.shape[0] != y_prob_cal.shape[0]:
             raise ValueError("Calibration inputs must have consistent lengths.")
+        if len(y_cal) == 0:
+            raise ValueError("The calibration set must not be empty.")
 
         self.classes_ = np.unique(y_cal)
         scores = self._nonconformity_scores(y_cal, y_prob_cal)
-        q_level = np.ceil((1 - self.alpha) * len(scores)) / len(scores)
-        self.threshold_ = np.quantile(scores, q_level, method="higher")
+        rank = int(np.ceil((len(scores) + 1) * (1 - self.alpha)))
+        self.threshold_ = float("inf") if rank > len(scores) else np.sort(scores)[rank - 1]
         return self
 
     def _nonconformity_scores(self, y_true: np.ndarray, y_prob: np.ndarray) -> np.ndarray:

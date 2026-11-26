@@ -56,9 +56,13 @@ It reports:
 ### Conformal method
 
 The split conformal classifier computes calibration nonconformity scores from
-the probability assigned to the true label. A threshold is selected from the
-calibration scores, and test labels whose probability passes the threshold are
-included in the prediction set.
+the base model's probability assigned to the true label. The same base-model
+probabilities are used for test prediction sets; separately calibrated
+probabilities are reported only for probability-quality metrics. The threshold
+uses the finite-sample order statistic, including an infinite threshold when
+the calibration set is too small to support the requested coverage level. If no
+class passes the threshold, the top-probability class is retained so sets are
+never empty.
 
 The standard finite-sample marginal coverage statement depends on exchangeability.
 It does not automatically apply under arbitrary distribution shift.
@@ -70,17 +74,17 @@ nominal coverage target of `0.90`.
 
 | Dataset | Accuracy | Calibrated accuracy | Brier | Calibrated Brier | ECE | Calibrated ECE | Coverage | Mean set size |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Breast Cancer | 0.9982 | 0.9947 | 0.0037 | 0.0170 | 0.0123 | 0.0508 | 0.9947 | 1.0000 |
-| Heart Disease | 0.8279 | 0.8164 | 0.2530 | 0.2660 | 0.0564 | 0.0557 | 0.9361 | 1.4033 |
+| Breast Cancer | 0.9956 | 0.9947 | 0.0118 | 0.0160 | 0.0238 | 0.0466 | 0.9956 | 1.0000 |
+| Heart Disease | 0.8454 | 0.8317 | 0.2446 | 0.2485 | 0.0651 | 0.0575 | 0.9235 | 1.2678 |
 
 ### Interpretation
 
 The breast-cancer task was nearly perfectly separable for this split protocol.
-Its conformal prediction sets were always singletons in the five-trial summary,
+Its conformal prediction sets averaged one label in the five-trial summary,
 while empirical coverage was above the 0.90 nominal target.
 
-The heart-disease task was more challenging. Accuracy was approximately 0.83,
-coverage averaged 0.9361, and prediction sets averaged 1.4033 labels. The
+The heart-disease task was more challenging. Accuracy was approximately 0.85,
+coverage averaged 0.9235, and prediction sets averaged 1.2678 labels. The
 larger set size indicates that the method expressed more uncertainty on this
 dataset.
 

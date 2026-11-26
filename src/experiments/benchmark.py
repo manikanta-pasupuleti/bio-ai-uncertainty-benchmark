@@ -48,7 +48,7 @@ def run_benchmark(
 
             conformal = SplitConformalClassifier(alpha=alpha)
             conformal.fit(np.asarray(X_cal), np.asarray(y_cal), np.asarray(y_prob_cal))
-            prediction_sets = conformal.predict(np.asarray(X_test), np.asarray(cal_probs))
+            prediction_sets = conformal.predict(np.asarray(X_test), np.asarray(y_prob_test))
 
             rows.append(
                 {

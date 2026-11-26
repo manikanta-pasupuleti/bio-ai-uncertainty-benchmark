@@ -48,7 +48,8 @@ guarantee survives a change in the data distribution.
 - **Datasets:** Breast Cancer Wisconsin Diagnostic and UCI Heart Disease
 - **Models:** logistic regression, random forest, and support vector machine
 - **Calibration:** conventional probability calibration with Brier score and expected calibration error
-- **Uncertainty:** split inductive conformal prediction with configurable alpha
+- **Uncertainty:** split inductive conformal prediction with configurable alpha,
+  using the same base-model probabilities for calibration and test prediction sets
 - **Robustness:** feature noise, missingness, covariate shift, and calibration-set-size stress tests
 - **Evaluation:** accuracy, Brier score, ECE, empirical coverage, and mean prediction-set size
 
@@ -134,8 +135,8 @@ Five trials with alpha `0.10` produced:
 
 | Dataset | Accuracy | Coverage | Mean set size |
 |---|---:|---:|---:|
-| Breast Cancer | 0.9982 | 0.9947 | 1.0000 |
-| Heart Disease | 0.8279 | 0.9361 | 1.4033 |
+| Breast Cancer | 0.9956 | 0.9956 | 1.0000 |
+| Heart Disease | 0.8454 | 0.9235 | 1.2678 |
 
 The full academic write-up is available in
 [docs/CAPSTONE_REPORT.md](docs/CAPSTONE_REPORT.md), and the slide-ready version is
